@@ -175,8 +175,14 @@ export default function MockSeriesDetailPage() {
           <div className="rounded-lg border border-[#e0e3e8] bg-white p-4 shadow-[0_10px_30px_rgba(15,23,42,0.06)]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-xl font-extrabold tracking-[-0.03em] text-[#0E318D]">Available Mock Tests</h2>
-                <p className="mt-1 text-xs font-bold text-[#5a6f9a]">Choose test type and start available mock tests.</p>
+                <h2 className="text-xl font-extrabold tracking-[-0.03em] text-[#0E318D]">
+                  {category.slug === "free-quiz" ? "Available Free Quizzes" : "Available Mock Tests"}
+                </h2>
+                <p className="mt-1 text-xs font-bold text-[#5a6f9a]">
+                  {category.slug === "free-quiz"
+                    ? "Choose a quiz type and start a free quiz."
+                    : "Choose test type and start available mock tests."}
+                </p>
               </div>
               <div className="inline-flex items-center gap-2 rounded-full bg-[#eef3fb] px-3 py-1.5 text-xs font-extrabold text-[#0957D3]">
                 <Sparkles size={14} /> Latest Pattern
@@ -196,7 +202,7 @@ export default function MockSeriesDetailPage() {
                         : "border-[#d9e3f5] bg-[#f5f8fc] text-[#0E318D] hover:border-[#0957D3]/40"
                     }`}
                   >
-                    {tab.label} <span className={activeTab === tab.key ? "text-white/60" : "text-[#767b86]"}>({count})</span>
+                    {category.slug === "free-quiz" ? tab.label.replace("Test", "Quiz").replace("Mock", "Quiz") : tab.label} <span className={activeTab === tab.key ? "text-white/60" : "text-[#767b86]"}>({count})</span>
                   </button>
                 );
               })}
@@ -209,7 +215,7 @@ export default function MockSeriesDetailPage() {
               ))}
               {!visibleTests.length && (
                 <div className="rounded-lg border border-dashed border-[#d8dbe1] bg-white p-8 text-center text-sm font-bold text-[#6f7580]">
-                  No mock tests are available in this tab yet.
+                  {category.slug === "free-quiz" ? "No free quizzes are available in this tab yet." : "No mock tests are available in this tab yet."}
                 </div>
               )}
           </div>

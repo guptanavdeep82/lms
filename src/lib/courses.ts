@@ -51,6 +51,7 @@ export type ApiCourse = {
   lessons_count: number;
   has_live_classes?: boolean;
   live_sessions_count?: number;
+  course_folder_id?: number | null;
 };
 
 export type ApiCourseLesson = {

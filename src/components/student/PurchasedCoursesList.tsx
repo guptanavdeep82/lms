@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   BookOpen,
@@ -244,6 +244,7 @@ export function PurchasedCoursesList({ compact = false }: PurchasedCoursesListPr
   const [loading, setLoading] = useState(true);
   const [browsing, setBrowsing] = useState(false);
   const [browseError, setBrowseError] = useState(false);
+  const openedFromQuery = useRef(false);
 
   const loadLibrary = useCallback(async (nextFolderId: number | null, options?: { silent?: boolean; kind?: LibraryKind | null }) => {
     const session = getStudentSession();
@@ -298,6 +299,18 @@ export function PurchasedCoursesList({ compact = false }: PurchasedCoursesListPr
     setActiveVideo(null);
     setBrowseError(false);
   }, []);
+
+  useEffect(() => {
+    if (openedFromQuery.current || loading || courses.length === 0) return;
+    const open = new URLSearchParams(window.location.search).get("open");
+    if (!open) return;
+    const match = courses.find((course) => course.slug === open);
+    if (!match || courseIsLocked(match)) return;
+    openedFromQuery.current = true;
+    if (courseIsFolderBased(match) && !courseHasLiveAccess(match) && match.course_type !== "pdf") {
+      openCourse(match);
+    }
+  }, [courses, loading, openCourse]);
 
   const backToMyCourses = useCallback(() => {
     setScopedCourse(null);

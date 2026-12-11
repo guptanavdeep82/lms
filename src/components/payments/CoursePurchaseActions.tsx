@@ -17,6 +17,7 @@ type CoursePurchaseActionsProps = {
   pricingPlans?: CoursePricingPlan[];
   isPdfCourse: boolean;
   isLiveCourse?: boolean;
+  courseFolderId?: number | null;
   saleClosed?: boolean;
 };
 
@@ -28,6 +29,7 @@ export function CoursePurchaseActions({
   pricingPlans = [],
   isPdfCourse,
   isLiveCourse = false,
+  courseFolderId = null,
   saleClosed = false,
 }: CoursePurchaseActionsProps) {
   const [checkingAccess, setCheckingAccess] = useState(true);
@@ -61,7 +63,15 @@ export function CoursePurchaseActions({
           Course Unlocked
         </span>
         <Link
-          href={isPdfCourse ? `/courses/${courseSlug}` : isLiveCourse ? `/live-classes/course/${courseSlug}` : `/student/courses/${courseSlug}/learn`}
+          href={
+            isLiveCourse
+              ? "/student/live-classes"
+              : isPdfCourse
+                ? `/courses/${courseSlug}`
+                : courseFolderId
+                  ? `/student/courses?open=${encodeURIComponent(courseSlug)}`
+                  : `/student/courses/${courseSlug}/learn`
+          }
           className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#172a69] text-sm font-extrabold text-white transition hover:bg-[#10215a]"
         >
           <PlayCircle className="size-4" /> Continue Learning

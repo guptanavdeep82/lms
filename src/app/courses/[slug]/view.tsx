@@ -156,6 +156,7 @@ export default function CourseDetailView() {
                 pricingPlans={course.pricingPlans}
                 isPdfCourse={isPdfCourse}
                 isLiveCourse={isLiveCourse}
+                courseFolderId={payload.course.course_folder_id}
                 saleClosed={course.saleClosed}
               />
 

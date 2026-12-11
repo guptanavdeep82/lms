@@ -321,8 +321,8 @@ export const defaultHomePageSettings: HomePageSettings = {
       title: "Free Materials",
       tone: "peach",
       items: [
-        { label: "Banking awareness", url: "/courses/banking-awareness-course", icon: "fa-building-columns" },
-        { label: "Insurance awareness", url: "/courses", icon: "fa-shield-halved" },
+        { label: "Banking awareness", url: "/courses/banking-awareness-pdf", icon: "fa-building-columns" },
+        { label: "Insurance awareness", url: "/courses/insurance-awareness-pdf", icon: "fa-shield-halved" },
         { label: "Computer awareness", url: "/courses/computer-awareness-for-bank-insurance", icon: "fa-laptop" },
         { label: "Free quiz", url: "/mock-tests/free-quiz", icon: "fa-list-check" },
       ],
