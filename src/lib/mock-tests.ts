@@ -128,7 +128,7 @@ export type MockTestSectionExamResponse = {
   exam_session?: MockExamSession | null;
 };
 
-const defaultBackendBaseUrl = "https://api.hostingwala.tech";
+const defaultBackendBaseUrl = "https://api.kaneeshreenalogics.com";
 
 export const backendBaseUrl = process.env.LMS_BACKEND_URL ?? defaultBackendBaseUrl;
 export const publicBackendBaseUrl = process.env.NEXT_PUBLIC_LMS_BACKEND_URL ?? defaultBackendBaseUrl;

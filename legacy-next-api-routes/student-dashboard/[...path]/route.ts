@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const backendBase = process.env.NEXT_PUBLIC_LMS_BACKEND_URL || "https://api.hostingwala.tech";
+const backendBase = process.env.NEXT_PUBLIC_LMS_BACKEND_URL || "https://api.kaneeshreenalogics.com";
 
 async function proxy(request: NextRequest, path: string) {
   const url = new URL(`${backendBase}${path}`);

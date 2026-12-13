@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const CANONICAL_HOST = "hostingwala.tech";
+const CANONICAL_HOST = "kaneeshreenalogics.com";
 
 export function middleware(request: NextRequest) {
   const host = request.headers.get("host")?.split(":")[0]?.toLowerCase();

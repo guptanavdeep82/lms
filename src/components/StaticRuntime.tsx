@@ -16,7 +16,7 @@ export function StaticRuntime({ children }: { children: ReactNode }) {
     const originalFetch = window.fetch.bind(window);
     window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-      const isBackend = /lms\.eventsbyan\.com|api\.hostingwala\.tech/i.test(url);
+      const isBackend = /lms\.eventsbyan\.com|api\.hostingwala\.tech|api\.kaneeshreenalogics\.com/i.test(url);
       if (!isBackend) return originalFetch(input, init);
 
       try {

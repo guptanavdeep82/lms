@@ -1,5 +1,5 @@
 export function siteOrigin() {
-  const fromEnv = (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "https://krlogics.com").trim();
+  const fromEnv = (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "https://kaneeshreenalogics.com").trim();
   return fromEnv.replace(/\/+$/, "");
 }
 

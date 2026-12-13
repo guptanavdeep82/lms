@@ -64,7 +64,7 @@ function setupFirebase(config) {
 }
 
 function loadConfigFromApi() {
-  return fetch("https://api.hostingwala.tech/api/firebase/config", { cache: "no-store" })
+  return fetch("https://api.kaneeshreenalogics.com/api/firebase/config", { cache: "no-store" })
     .then(function (response) {
       if (!response.ok) {
         throw new Error("Config request failed");
