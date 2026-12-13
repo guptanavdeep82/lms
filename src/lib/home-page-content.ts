@@ -33,13 +33,13 @@ function relevantChipIcon(title: string, fallback?: string | null): string {
   if (name.includes("aptitude") || name.includes("quant")) return "fa-solid fa-calculator";
   if (name.includes("jaiib") || name.includes("tamil")) return "fa-solid fa-graduation-cap";
   if (name.includes("reason")) return "fa-solid fa-brain";
-  if (name.includes("awareness")) return "fa-solid fa-building-columns";
+  if (name.includes("awareness")) return "fa-solid fa-landmark";
   if (name.includes("ssc")) return "fa-solid fa-pen-fancy";
   if (name.includes("rail")) return "fa-solid fa-train";
   if (name.includes("teach")) return "fa-solid fa-chalkboard-user";
   if (name.includes("upsc")) return "fa-solid fa-landmark";
   if (name.includes("state")) return "fa-solid fa-map-location-dot";
-  if (name.includes("bank")) return "fa-solid fa-building-columns";
+  if (name.includes("bank")) return "fa-solid fa-landmark";
   return faIconClass(fallback);
 }
 

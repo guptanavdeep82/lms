@@ -284,7 +284,7 @@ export const defaultHomePageSettings: HomePageSettings = {
     { title: "English", subtitle: "", url: "/courses/a-z-banking-english-advance-english-batch-20", icon: "fa-book-open" },
     { title: "Aptitude", subtitle: "", url: "/courses/complete-a-z-quants-course-foundation-project-k-k-10-2o-mains", icon: "fa-calculator" },
     { title: "Reasoning", subtitle: "", url: "/courses/reasoning-course", icon: "fa-brain" },
-    { title: "Banking Awareness", subtitle: "", url: "/courses/banking-awareness-course", icon: "fa-building-columns" },
+    { title: "Banking Awareness", subtitle: "", url: "/courses/banking-awareness-course", icon: "fa-landmark" },
   ],
   top_course_tiles: [
     {
@@ -312,18 +312,18 @@ export const defaultHomePageSettings: HomePageSettings = {
       tone: "sky",
       items: [
         { label: "Ibps clerk mains", url: "/courses/ibps-clerk-mains", icon: "fa-file-lines" },
-        { label: "SBI clerk mains", url: "/courses/sbi-clerk-mains-memoty-based-papers", icon: "fa-file-lines" },
-        { label: "RRB po prelims", url: "/courses/rrb-po-prelims-memoty-based-papers", icon: "fa-file-lines" },
-        { label: "RRB clerk prelims", url: "/courses/rrb-clerk-prelims-memoty-based-papers", icon: "fa-file-lines" },
+        { label: "SBI clerk mains", url: "/courses/sbi-clerk-mains-memory-based-papers", icon: "fa-file-lines" },
+        { label: "RRB po mains", url: "/courses/rrb-po-mains-memory-based-papers", icon: "fa-file-lines" },
+        { label: "RRB clerk mains", url: "/courses/rrb-clerk-mains-memory-based-papers", icon: "fa-file-lines" },
       ],
     },
     {
       title: "Free Materials",
       tone: "peach",
       items: [
-        { label: "Banking awareness", url: "/courses/banking-awareness-pdf", icon: "fa-building-columns" },
+        { label: "Banking awareness", url: "/courses/banking-awareness-pdf", icon: "fa-landmark" },
         { label: "Insurance awareness", url: "/courses/insurance-awareness-pdf", icon: "fa-shield-halved" },
-        { label: "Computer awareness", url: "/courses/computer-awareness-for-bank-insurance", icon: "fa-laptop" },
+        { label: "Computer awareness", url: "/courses/computer-awareness", icon: "fa-laptop" },
         { label: "Free quiz", url: "/mock-tests/free-quiz", icon: "fa-list-check" },
       ],
     },

@@ -178,11 +178,15 @@ export function HomeFaqSection({ faqs }: { faqs: HomePageFaq[] }) {
 }
 
 function faClass(icon: string) {
-  if (icon.startsWith("fa ") || icon.startsWith("fab ") || icon.startsWith("fas ") || icon.startsWith("far ")) return icon;
-  if (["fa-whatsapp", "fa-youtube", "fa-instagram", "fa-facebook-f", "fa-telegram-plane", "fa-telegram"].includes(icon)) {
-    return `fab ${icon}`;
+  const name = icon.trim().replace(/^fa-solid\s+/i, "");
+  if (name.startsWith("fa ") || name.startsWith("fab ") || name.startsWith("fas ") || name.startsWith("far ") || name.startsWith("fa-brands ") || name.startsWith("fa-solid ")) {
+    return name;
   }
-  return `fa ${icon}`;
+  if (["fa-whatsapp", "fa-youtube", "fa-instagram", "fa-facebook-f", "fa-telegram-plane", "fa-telegram"].includes(name)) {
+    return `fa-brands ${name}`;
+  }
+  const solid = name === "fa-building-columns" || name === "fa-university" ? "fa-landmark" : name;
+  return `fa-solid ${solid}`;
 }
 
 export function HomeTopCourseTiles({
