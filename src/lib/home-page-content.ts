@@ -268,16 +268,16 @@ function buildContactSectionMarkup(settings: HomePageSettings): string {
         <div class="c-card"><div class="c-icon"><i class="fa fa-clock"></i></div><div class="c-text"><h4>Working Hours</h4><p>${contact.hours}</p></div></div>
       </div>
     </div>
-    <div class="contact-form-box">
+    <form class="contact-form-box" data-home-contact-form>
       <div class="cf-title">${escapeHtml(contact.form_title)}</div>
       <div class="form-row">
-        <div class="form-field"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
-        <div class="form-field"><label>Phone Number</label><input type="text" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="form-field"><label>Full Name</label><input name="name" type="text" placeholder="Your full name" required></div>
+        <div class="form-field"><label>Phone Number</label><input name="phone" type="text" placeholder="+91 XXXXX XXXXX"></div>
       </div>
-      <div class="form-field"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+      <div class="form-field"><label>Email Address</label><input name="email" type="email" placeholder="your@email.com" required></div>
       <div class="form-field"><label>Interested In</label>
-        <select>
-          <option>Select a course</option>
+        <select name="interested_in">
+          <option value="">Select a course</option>
           <option>IBPS PO Complete Course</option>
           <option>SBI PO / Clerk Course</option>
           <option>RBI Grade B Preparation</option>
@@ -285,9 +285,10 @@ function buildContactSectionMarkup(settings: HomePageSettings): string {
           <option>Mock Test Series Only</option>
         </select>
       </div>
-      <div class="form-field"><label>Message</label><textarea placeholder="Tell us how we can help..."></textarea></div>
-      <button class="cf-submit"><i class="fa fa-paper-plane"></i> Send Message</button>
-    </div>
+      <div class="form-field"><label>Message</label><textarea name="message" placeholder="Tell us how we can help..."></textarea></div>
+      <button class="cf-submit" type="submit"><i class="fa fa-paper-plane"></i> Send Message</button>
+      <p data-home-contact-status hidden style="margin-top:12px;font-size:13px;font-weight:700"></p>
+    </form>
   </div>
 </section>`;
 }
