@@ -15,6 +15,7 @@ type RazorpayCheckoutButtonProps = {
   className?: string;
   successRedirect?: string;
   label?: string;
+  guestLabel?: string;
   purchasedLabel?: string;
   alreadyPurchased?: boolean;
   onPurchased?: () => void;
@@ -28,6 +29,7 @@ export function RazorpayCheckoutButton({
   className,
   successRedirect,
   label,
+  guestLabel = "Login to Purchase",
   purchasedLabel = "Already Purchased",
   alreadyPurchased = false,
   onPurchased,
@@ -55,7 +57,7 @@ export function RazorpayCheckoutButton({
         href={loginHref}
         className={className || "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#ffd21f] text-sm font-extrabold text-[#050808] transition hover:bg-[#ffe164]"}
       >
-        <ShoppingBag className="size-4" /> Login to Purchase
+        <ShoppingBag className="size-4" /> {guestLabel}
       </Link>
     );
   }

@@ -83,6 +83,13 @@ export default function MockSeriesDetailPage() {
     };
   }, [category, categoryPurchased]);
 
+  const refreshPurchases = () => {
+    const session = getStudentSession();
+    if (session?.email) {
+      fetchStudentPurchases(session.email).then(setPurchases);
+    }
+  };
+
   const startTest = (test: MockTest) => {
     if (isTestLocked(test) || test.questions_count === 0) return;
 
@@ -211,7 +218,15 @@ export default function MockSeriesDetailPage() {
 
           <div className="mt-4 grid gap-3">
               {visibleTests.map((test) => (
-                <TestRow key={test.id} test={test} locked={isTestLocked(test)} completed={Boolean(completed[test.slug])} onStart={() => startTest(test)} />
+                <TestRow
+                  key={test.id}
+                  test={test}
+                  locked={isTestLocked(test)}
+                  completed={Boolean(completed[test.slug])}
+                  categorySlug={category.slug}
+                  onStart={() => startTest(test)}
+                  onPurchased={refreshPurchases}
+                />
               ))}
               {!visibleTests.length && (
                 <div className="rounded-lg border border-dashed border-[#d8dbe1] bg-white p-8 text-center text-sm font-bold text-[#6f7580]">
@@ -245,12 +260,7 @@ export default function MockSeriesDetailPage() {
               label="Buy Now"
               purchasedLabel="Series Purchased"
               alreadyPurchased={categoryPurchased}
-              onPurchased={() => {
-                const session = getStudentSession();
-                if (session?.email) {
-                  fetchStudentPurchases(session.email).then(setPurchases);
-                }
-              }}
+              onPurchased={refreshPurchases}
               className="mt-4 h-11 w-full rounded-lg bg-[#0957D3] text-sm font-extrabold text-white shadow-[0_10px_22px_rgba(9,87,211,0.22)] hover:bg-[#0538A1]"
             />
             <div className="mt-4 grid gap-3 border-t border-[#ececec] pt-4 text-xs font-bold text-[#6a707c]">
@@ -264,7 +274,29 @@ export default function MockSeriesDetailPage() {
   );
 }
 
-function TestRow({ test, locked, completed, onStart }: { test: MockTest; locked: boolean; completed: boolean; onStart: () => void }) {
+function testPayableAmount(test: MockTest) {
+  if (test.sale_price != null && test.sale_price > 0) return test.sale_price;
+  if (test.price != null && test.price > 0) return test.price;
+  return 0;
+}
+
+function TestRow({
+  test,
+  locked,
+  completed,
+  categorySlug,
+  onStart,
+  onPurchased,
+}: {
+  test: MockTest;
+  locked: boolean;
+  completed: boolean;
+  categorySlug: string;
+  onStart: () => void;
+  onPurchased: () => void;
+}) {
+  const payable = testPayableAmount(test);
+
   return (
     <article className="rounded-lg border border-[#d9dde5] bg-white p-4 shadow-[0_8px_24px_rgba(15,23,42,0.05)]">
       <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
@@ -284,9 +316,29 @@ function TestRow({ test, locked, completed, onStart }: { test: MockTest; locked:
           </div>
         </div>
         {locked ? (
-          <span className="inline-flex h-9 items-center justify-center gap-1 rounded-lg bg-[#eef3fb] px-4 text-xs font-extrabold text-[#0957D3]">
-            <LockKeyhole size={13} /> Locked
-          </span>
+          <div className="grid w-full gap-2 sm:w-[180px]">
+            <span className="inline-flex h-9 items-center justify-center gap-1 rounded-lg bg-[#eef3fb] px-4 text-xs font-extrabold text-[#0957D3]">
+              <LockKeyhole size={13} /> Locked
+            </span>
+            <p className="text-center text-sm font-extrabold text-[#0E318D]">
+              {test.price && payable > 0 && payable < test.price ? (
+                <span className="mr-1 text-xs font-bold text-[#7a8db0] line-through">₹{test.price}</span>
+              ) : null}
+              ₹{payable}
+            </p>
+            <RazorpayCheckoutButton
+              itemType="mock_test"
+              itemId={test.id}
+              itemTitle={test.title}
+              price={payable}
+              successRedirect={`/mock-tests/${categorySlug}`}
+              label="Buy Now"
+              guestLabel="Buy Now"
+              purchasedLabel="Unlocked"
+              onPurchased={onPurchased}
+              className="inline-flex h-10 w-full items-center justify-center gap-1 rounded-lg bg-[#ffd21f] px-4 text-xs font-extrabold text-[#050808] hover:bg-[#ffe164]"
+            />
+          </div>
         ) : test.questions_count === 0 ? (
           <span className="inline-flex h-9 items-center justify-center gap-1 rounded-lg bg-[#eef3fb] px-4 text-xs font-extrabold text-[#0957D3]">
             <LockKeyhole size={13} /> Questions Pending
