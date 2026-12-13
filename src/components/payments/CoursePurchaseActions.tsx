@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Loader2, PlayCircle, X } from "lucide-react";
+import { PaymentCheckoutDialog } from "@/components/payments/PaymentCheckoutDialog";
 import { RazorpayCheckoutButton } from "@/components/payments/RazorpayCheckoutButton";
-import { fetchStudentAccess, startRazorpayCheckout } from "@/lib/checkout";
+import { fetchStudentAccess } from "@/lib/checkout";
 import { type CoursePricingPlan } from "@/lib/courses";
 import { formatInr } from "@/lib/packages";
 import { getStudentSession, isStudentLoggedIn } from "@/lib/student-auth";
@@ -167,29 +168,11 @@ function PricingPlanModal({
   onPurchased: () => void;
 }) {
   const [selectedId, setSelectedId] = useState(plans[0]?.id ?? 0);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-
-  const buy = async () => {
-    const session = getStudentSession();
-    if (!session?.email) return;
-    setLoading(true);
-    setError("");
-    try {
-      await startRazorpayCheckout({
-        email: session.email,
-        itemType: "course",
-        itemId: courseId,
-        itemTitle: courseTitle,
-        pricingPlanId: selectedId,
-        onSuccess: () => onPurchased(),
-      });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to start payment.");
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [paying, setPaying] = useState(false);
+  const selected = plans.find((plan) => plan.id === selectedId) ?? plans[0];
+  const offer = selected && selected.sale_price !== null && selected.sale_price < selected.price
+    ? selected.sale_price
+    : selected?.price ?? 0;
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/45 p-4" role="dialog" aria-modal="true" aria-labelledby="pricing-plan-title">
@@ -223,19 +206,32 @@ function PricingPlanModal({
               </button>
             );
           })}
-          {error ? <p className="text-sm font-semibold text-[#b42318]">{error}</p> : null}
         </div>
         <div className="px-5 pb-5">
           <button
             type="button"
-            onClick={buy}
-            disabled={loading || !selectedId}
+            onClick={() => setPaying(true)}
+            disabled={!selected}
             className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-[#2f6bff] text-sm font-extrabold text-white disabled:opacity-60"
           >
-            {loading ? <Loader2 className="size-4 animate-spin" /> : "Buy now"}
+            Buy now
           </button>
         </div>
       </div>
+      {paying && selected ? (
+        <PaymentCheckoutDialog
+          itemType="course"
+          itemId={courseId}
+          itemTitle={`${courseTitle} · ${selected.label}`}
+          price={offer}
+          pricingPlanId={selected.id}
+          onClose={() => setPaying(false)}
+          onSuccess={() => {
+            onPurchased();
+            onClose();
+          }}
+        />
+      ) : null}
     </div>
   );
 }

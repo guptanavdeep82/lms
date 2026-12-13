@@ -73,6 +73,53 @@ function checkoutUrl(path: "create-order" | "verify") {
   return `${publicBackendBaseUrl}/api/checkout/${path}`;
 }
 
+export type CheckoutQuote = {
+  title: string;
+  amount: number;
+  discount_amount: number;
+  final_amount: number;
+  coupon_code: string | null;
+};
+
+export async function quoteCheckout(input: {
+  email: string;
+  itemType: CheckoutItemType;
+  itemId: number;
+  couponCode?: string;
+  pricingPlanId?: number;
+}): Promise<CheckoutQuote> {
+  const profile = buildStudentCheckoutProfile(input.email);
+
+  const response = await fetch(`${publicBackendBaseUrl}/api/checkout/quote`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      email: input.email,
+      name: profile.name,
+      mobile: profile.mobile,
+      state_id: profile.state_id,
+      provider: profile.provider,
+      mobile_verified: profile.mobile_verified,
+      item_type: input.itemType,
+      item_id: input.itemId,
+      pricing_plan_id: input.pricingPlanId || undefined,
+      coupon_code: input.couponCode || undefined,
+    }),
+  });
+
+  const data = await response.json().catch(() => ({})) as CheckoutQuote & {
+    message?: string;
+    errors?: Record<string, string[]>;
+  };
+
+  if (!response.ok) {
+    const message = Object.values(data.errors || {})[0]?.[0] || data.message || "Unable to apply this coupon.";
+    throw new Error(message);
+  }
+
+  return data;
+}
+
 export async function createCheckoutOrder(input: {
   email: string;
   itemType: CheckoutItemType;

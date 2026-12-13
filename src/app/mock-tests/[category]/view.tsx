@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { staticPush } from "@/lib/static-nav";
 import { useLiveParam } from "@/lib/use-live-param";
-import { BarChart3, Check, ChevronRight, Clock3, FileText, Languages, Loader2, LockKeyhole, PlayCircle, ShieldCheck, Sparkles, Trophy } from "lucide-react";
+import { BarChart3, Check, ChevronRight, Clock3, FileText, Languages, Loader2, LockKeyhole, LockOpen, PlayCircle, ShieldCheck, Sparkles, Trophy } from "lucide-react";
 import { PublicPageShell } from "@/components/PublicPageShell";
 import { RazorpayCheckoutButton } from "@/components/payments/RazorpayCheckoutButton";
 import { fetchStudentPurchases, hasItemAccess, hasPurchase } from "@/lib/checkout";
@@ -316,29 +316,19 @@ function TestRow({
           </div>
         </div>
         {locked ? (
-          <div className="grid w-full gap-2 sm:w-[180px]">
-            <span className="inline-flex h-9 items-center justify-center gap-1 rounded-lg bg-[#eef3fb] px-4 text-xs font-extrabold text-[#0957D3]">
-              <LockKeyhole size={13} /> Locked
-            </span>
-            <p className="text-center text-sm font-extrabold text-[#0E318D]">
-              {test.price && payable > 0 && payable < test.price ? (
-                <span className="mr-1 text-xs font-bold text-[#7a8db0] line-through">₹{test.price}</span>
-              ) : null}
-              ₹{payable}
-            </p>
-            <RazorpayCheckoutButton
-              itemType="mock_test"
-              itemId={test.id}
-              itemTitle={test.title}
-              price={payable}
-              successRedirect={`/mock-tests/${categorySlug}`}
-              label="Buy Now"
-              guestLabel="Buy Now"
-              purchasedLabel="Unlocked"
-              onPurchased={onPurchased}
-              className="inline-flex h-10 w-full items-center justify-center gap-1 rounded-lg bg-[#ffd21f] px-4 text-xs font-extrabold text-[#050808] hover:bg-[#ffe164]"
-            />
-          </div>
+          <RazorpayCheckoutButton
+            itemType="mock_test"
+            itemId={test.id}
+            itemTitle={test.title}
+            price={payable}
+            successRedirect={`/mock-tests/${categorySlug}`}
+            label="Unlock"
+            guestLabel="Unlock"
+            purchasedLabel="Unlocked"
+            icon={<LockOpen size={13} />}
+            onPurchased={onPurchased}
+            className="inline-flex h-10 items-center justify-center gap-1 rounded-lg bg-[#0957D3] px-4 text-xs font-extrabold text-white hover:bg-[#0538A1]"
+          />
         ) : test.questions_count === 0 ? (
           <span className="inline-flex h-9 items-center justify-center gap-1 rounded-lg bg-[#eef3fb] px-4 text-xs font-extrabold text-[#0957D3]">
             <LockKeyhole size={13} /> Questions Pending

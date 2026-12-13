@@ -1,21 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { ShoppingBag } from "lucide-react";
+import { PaymentCheckoutDialog } from "@/components/payments/PaymentCheckoutDialog";
+import { CheckoutItemType } from "@/lib/checkout";
+import { isStudentLoggedIn } from "@/lib/student-auth";
 import { staticPush } from "@/lib/static-nav";
-import { Loader2, ShoppingBag } from "lucide-react";
-import { CheckoutItemType, startRazorpayCheckout } from "@/lib/checkout";
-import { getStudentSession, isStudentLoggedIn } from "@/lib/student-auth";
 
 type RazorpayCheckoutButtonProps = {
   itemType: CheckoutItemType;
   itemId: number;
   itemTitle: string;
   price: number;
+  pricingPlanId?: number;
   className?: string;
   successRedirect?: string;
   label?: string;
   guestLabel?: string;
+  icon?: ReactNode;
   purchasedLabel?: string;
   alreadyPurchased?: boolean;
   onPurchased?: () => void;
@@ -26,18 +29,23 @@ export function RazorpayCheckoutButton({
   itemId,
   itemTitle,
   price,
+  pricingPlanId,
   className,
   successRedirect,
   label,
+  icon,
   guestLabel = "Login to Purchase",
   purchasedLabel = "Already Purchased",
   alreadyPurchased = false,
   onPurchased,
 }: RazorpayCheckoutButtonProps) {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
   const [purchased, setPurchased] = useState(alreadyPurchased);
+  const [open, setOpen] = useState(false);
   const [loginHref, setLoginHref] = useState("/login");
+
+  useEffect(() => {
+    setPurchased(alreadyPurchased);
+  }, [alreadyPurchased]);
 
   useEffect(() => {
     setLoginHref(`/login?redirect=${encodeURIComponent(window.location.pathname)}`);
@@ -51,62 +59,48 @@ export function RazorpayCheckoutButton({
     );
   }
 
+  const glyph = icon ?? <ShoppingBag className="size-4" />;
+
   if (!isStudentLoggedIn()) {
     return (
       <Link
         href={loginHref}
         className={className || "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#ffd21f] text-sm font-extrabold text-[#050808] transition hover:bg-[#ffe164]"}
       >
-        <ShoppingBag className="size-4" /> {guestLabel}
+        {glyph} {guestLabel}
       </Link>
     );
   }
 
-  const handlePurchase = async () => {
-    const session = getStudentSession();
-    if (!session?.email) {
-      staticPush("/login");
-      return;
-    }
-
-    setLoading(true);
-    setError("");
-
-    try {
-      await startRazorpayCheckout({
-        email: session.email,
-        itemType,
-        itemId,
-        itemTitle,
-        onSuccess: () => {
-          setPurchased(true);
-          onPurchased?.();
-          if (successRedirect) {
-            staticPush(successRedirect);
-          }
-        },
-      });
-    } catch (purchaseError) {
-      setError(purchaseError instanceof Error ? purchaseError.message : "Payment failed.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const buttonLabel = label || (price <= 0 ? "Enroll Free" : "Purchase Now");
 
   return (
-    <div className="grid gap-2">
+    <>
       <button
         type="button"
-        onClick={handlePurchase}
-        disabled={loading}
-        className={className || "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#ffd21f] text-sm font-extrabold text-[#050808] transition hover:bg-[#ffe164] disabled:opacity-70"}
+        onClick={() => setOpen(true)}
+        className={className || "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#ffd21f] text-sm font-extrabold text-[#050808] transition hover:bg-[#ffe164]"}
       >
-        {loading ? <Loader2 className="size-4 animate-spin" /> : <ShoppingBag className="size-4" />}
-        {loading ? "Processing..." : buttonLabel}
+        {glyph}
+        {buttonLabel}
       </button>
-      {error ? <p className="rounded-xl bg-[#fff8d6] px-3 py-2 text-xs font-bold text-[#7a5b00]">{error}</p> : null}
-    </div>
+      {open ? (
+        <PaymentCheckoutDialog
+          itemType={itemType}
+          itemId={itemId}
+          itemTitle={itemTitle}
+          price={price}
+          pricingPlanId={pricingPlanId}
+          onClose={() => setOpen(false)}
+          onSuccess={() => {
+            setPurchased(true);
+            onPurchased?.();
+            if (successRedirect) {
+              staticPush(successRedirect);
+            }
+          }}
+        />
+      ) : null}
+    </>
   );
 }

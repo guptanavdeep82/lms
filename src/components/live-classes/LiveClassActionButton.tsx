@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Loader2, PlayCircle, ShoppingBag } from "lucide-react";
-import { startRazorpayCheckout } from "@/lib/checkout";
+import { PaymentCheckoutDialog } from "@/components/payments/PaymentCheckoutDialog";
 import {
   fetchLiveSessionRecording,
   joinLiveSession,
@@ -24,6 +24,7 @@ const defaultBtnClass =
 
 export function LiveClassActionButton({ session, className, style, onAccessChange }: LiveClassActionButtonProps) {
   const [loading, setLoading] = useState(false);
+  const [payOpen, setPayOpen] = useState(false);
   const [error, setError] = useState("");
   const [replayPasscode, setReplayPasscode] = useState<string | null>(null);
   const [loginHref, setLoginHref] = useState("/login");
@@ -62,39 +63,29 @@ export function LiveClassActionButton({ session, className, style, onAccessChang
   }
 
   if (session.access.requires_purchase && !session.access.allowed) {
+    const price = Number(session.course.effective_price) || 0;
     return (
-      <div className="grid gap-2">
+      <>
         <button
           type="button"
           className={className || defaultBtnClass}
           style={style}
-          disabled={loading}
-          onClick={async () => {
-            const student = getStudentSession();
-            if (!student?.email) return;
-
-            setLoading(true);
-            setError("");
-            try {
-              await startRazorpayCheckout({
-                email: student.email,
-                itemType: "course",
-                itemId: session.course.id,
-                itemTitle: session.course.title,
-                onSuccess: () => onAccessChange?.(),
-              });
-            } catch (purchaseError) {
-              setError(purchaseError instanceof Error ? purchaseError.message : "Purchase failed.");
-            } finally {
-              setLoading(false);
-            }
-          }}
+          onClick={() => setPayOpen(true)}
         >
-          {loading ? <Loader2 className="inline size-4 animate-spin" /> : <ShoppingBag className="inline size-4" />}
-          {loading ? "Processing..." : `Purchase · ₹${session.course.effective_price}`}
+          <ShoppingBag className="inline size-4" />
+          {`Purchase · ₹${session.course.effective_price}`}
         </button>
-        {error ? <p className="text-xs font-bold text-red-600">{error}</p> : null}
-      </div>
+        {payOpen ? (
+          <PaymentCheckoutDialog
+            itemType="course"
+            itemId={session.course.id}
+            itemTitle={session.course.title}
+            price={price}
+            onClose={() => setPayOpen(false)}
+            onSuccess={() => onAccessChange?.()}
+          />
+        ) : null}
+      </>
     );
   }
 
