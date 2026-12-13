@@ -66,10 +66,10 @@ export function CoursePurchaseActions({
           href={
             isLiveCourse
               ? "/student/live-classes"
-              : isPdfCourse
-                ? `/courses/${courseSlug}`
-                : courseFolderId
-                  ? `/student/courses?open=${encodeURIComponent(courseSlug)}`
+              : courseFolderId
+                ? `/student/courses?open=${encodeURIComponent(courseSlug)}`
+                : isPdfCourse
+                  ? `/courses/${courseSlug}`
                   : `/student/courses/${courseSlug}/learn`
           }
           className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#172a69] text-sm font-extrabold text-white transition hover:bg-[#10215a]"

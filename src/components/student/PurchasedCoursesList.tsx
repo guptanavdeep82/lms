@@ -45,6 +45,10 @@ function courseIsFolderBased(course: StudentLibraryCourse) {
 }
 
 function courseLearnHref(course: StudentLibraryCourse) {
+  if (courseIsFolderBased(course) && !courseHasLiveAccess(course)) {
+    return `/student/courses?open=${encodeURIComponent(course.slug)}`;
+  }
+
   if (course.course_type === "pdf") {
     return `/courses/${course.slug}`;
   }
@@ -143,7 +147,7 @@ function PurchasedCourseCard({
   onOpen: (course: StudentLibraryCourse) => void;
 }) {
   const isLive = courseHasLiveAccess(course);
-  const isFolderBased = courseIsFolderBased(course) && !isLive && course.course_type !== "pdf";
+  const isFolderBased = courseIsFolderBased(course) && !isLive;
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#e5eaf2] bg-white shadow-[0_14px_34px_rgba(15,23,42,0.05)] transition hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(15,23,42,0.08)]">
@@ -307,7 +311,7 @@ export function PurchasedCoursesList({ compact = false }: PurchasedCoursesListPr
     const match = courses.find((course) => course.slug === open);
     if (!match || courseIsLocked(match)) return;
     openedFromQuery.current = true;
-    if (courseIsFolderBased(match) && !courseHasLiveAccess(match) && match.course_type !== "pdf") {
+    if (courseIsFolderBased(match) && !courseHasLiveAccess(match)) {
       openCourse(match);
     }
   }, [courses, loading, openCourse]);
