@@ -42,6 +42,7 @@ export type ApiCourse = {
   folder_pdf_count?: number;
   mock_test_count?: number;
   is_featured: boolean;
+  sort_order?: number;
   category: string | null;
   category_slug: string | null;
   exam_type: string | null;
@@ -110,6 +111,7 @@ export type ListingCourse = {
   type: "video" | "pdf" | "live";
   offersLive: boolean;
   image_url: string | null;
+  sortOrder: number;
 };
 
 export type LiveClassSession = {
@@ -319,6 +321,7 @@ export function mapApiCourseToListingCourse(course: ApiCourse): ListingCourse {
     type: (course.course_type === "pdf" || course.course_type === "live" ? course.course_type : "video") as ListingCourse["type"],
     offersLive,
     image_url: course.image_url,
+    sortOrder: course.sort_order ?? 0,
   };
 }
 

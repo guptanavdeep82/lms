@@ -22,7 +22,7 @@ const defaultFilters: Filters = {
   exam: "all",
   rating: 0,
   search: "",
-  sort: "popular",
+  sort: "default",
 };
 
 export function CoursesCatalog() {
@@ -93,7 +93,8 @@ export function CoursesCatalog() {
     else if (filters.sort === "price-low") list.sort((a, b) => a.price - b.price);
     else if (filters.sort === "price-high") list.sort((a, b) => b.price - a.price);
     else if (filters.sort === "rating") list.sort((a, b) => b.rating - a.rating);
-    else list.sort((a, b) => b.students - a.students);
+    else if (filters.sort === "popular") list.sort((a, b) => b.students - a.students);
+    else list.sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title));
 
     return list;
   }, [courses, filters]);
@@ -140,6 +141,7 @@ export function CoursesCatalog() {
             value={filters.sort}
             onChange={(event) => setFilters((current) => ({ ...current, sort: event.target.value }))}
           >
+            <option value="default">Default</option>
             <option value="popular">Most Popular</option>
             <option value="newest">Newest First</option>
             <option value="price-low">Price: Low to High</option>
