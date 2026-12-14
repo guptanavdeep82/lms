@@ -136,7 +136,7 @@ export async function createCheckoutOrder(input: {
 
   const response = await fetch(checkoutUrl("create-order"), {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
       email: input.email,
       name: input.name ?? profile.name,
@@ -179,7 +179,7 @@ export async function verifyCheckoutPayment(input: {
 
   const response = await fetch(checkoutUrl("verify"), {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
       email: input.email,
       name: input.name ?? profile.name,
