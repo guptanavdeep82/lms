@@ -76,6 +76,11 @@ export type MockCategory = {
   name: string;
   slug: string;
   description: string | null;
+  price: number | null;
+  sale_price: number | null;
+  meta_title?: string | null;
+  meta_description?: string | null;
+  meta_keywords?: string | null;
   image_url: string | null;
   tests: MockTest[];
 };

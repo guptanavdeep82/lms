@@ -120,6 +120,9 @@ export type HomePageSettings = {
   about_section: HomeAboutSection;
   contact_section: HomeContactSection;
   footer_about: string;
+  meta_title: string | null;
+  meta_description: string | null;
+  meta_keywords: string | null;
 };
 
 export type HomePageCategory = {
@@ -424,6 +427,9 @@ export const defaultHomePageSettings: HomePageSettings = {
   },
   footer_about:
     "Empowering banking aspirants across India with quality education, expert mentorship and advanced test technology.",
+  meta_title: null,
+  meta_description: null,
+  meta_keywords: null,
 };
 
 export function normalizeHomePageSettings(settings?: Partial<HomePageSettings> | null): HomePageSettings {

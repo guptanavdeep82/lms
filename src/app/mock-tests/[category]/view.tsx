@@ -121,7 +121,9 @@ export default function MockSeriesDetailPage() {
     );
   }
 
-  const price = category.tests.find((test) => test.sale_price || test.price);
+  const regularPrice = category.price ?? 0;
+  const payablePrice = category.sale_price != null ? category.sale_price : regularPrice;
+  const savings = regularPrice > payablePrice ? regularPrice - payablePrice : 0;
   const completedCount = category.tests.filter((test) => completed[test.slug]).length;
 
   return (
@@ -247,15 +249,15 @@ export default function MockSeriesDetailPage() {
               ))}
             </div>
             <div className="mt-5 rounded-lg bg-[#eef3fb] p-4 text-center">
-              {price?.price ? <span className="mr-2 text-sm font-bold text-[#7a8db0] line-through">₹{price.price}</span> : null}
-              <span className="text-2xl font-extrabold text-[#0E318D]">₹{price?.sale_price ?? price?.price ?? 0}</span>
-              <p className="mt-1 text-xs font-bold text-[#16a34a]">You save ₹300</p>
+              {savings > 0 ? <span className="mr-2 text-sm font-bold text-[#7a8db0] line-through">₹{regularPrice}</span> : null}
+              <span className="text-2xl font-extrabold text-[#0E318D]">₹{payablePrice}</span>
+              {savings > 0 ? <p className="mt-1 text-xs font-bold text-[#16a34a]">You save ₹{savings}</p> : null}
             </div>
             <RazorpayCheckoutButton
               itemType="mock_category"
               itemId={category.id}
               itemTitle={`${category.name} Test Series`}
-              price={price?.sale_price ?? price?.price ?? 0}
+              price={payablePrice}
               successRedirect={`/mock-tests/${category.slug}`}
               label="Buy Now"
               purchasedLabel="Series Purchased"

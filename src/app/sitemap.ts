@@ -18,6 +18,20 @@ async function fetchListedSlugs(path: string, key: string): Promise<string[]> {
   }
 }
 
+function sitemapPath(path: string) {
+  return path
+    .split("/")
+    .map((segment) => {
+      if (!segment) return segment;
+      try {
+        return encodeURIComponent(decodeURIComponent(segment));
+      } catch {
+        return encodeURIComponent(segment);
+      }
+    })
+    .join("/");
+}
+
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -43,18 +57,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/current-affairs",
     "/notes",
   ].map((path) => ({
-    url: siteUrl(path || "/"),
+    url: siteUrl(sitemapPath(path || "/")),
     lastModified: now,
     changeFrequency: path === "" ? "daily" : "weekly",
     priority: path === "" ? 1 : 0.8,
   }));
 
   const dynamicRoutes: MetadataRoute.Sitemap = [
-    ...courseSlugs.map((slug) => ({ url: siteUrl(`/courses/${slug}`), lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 })),
-    ...packageSlugs.map((slug) => ({ url: siteUrl(`/packages/${slug}`), lastModified: now, changeFrequency: "weekly" as const, priority: 0.6 })),
-    ...mockCategories.map((slug) => ({ url: siteUrl(`/mock-tests/${slug}`), lastModified: now, changeFrequency: "weekly" as const, priority: 0.6 })),
-    ...cmsPages.map((page) => ({ url: siteUrl(`/pages/${page.slug}`), lastModified: now, changeFrequency: "monthly" as const, priority: 0.5 })),
-    ...blogs.map((blog) => ({ url: siteUrl(`/blog/${blog.slug}`), lastModified: now, changeFrequency: "monthly" as const, priority: 0.5 })),
+    ...courseSlugs.map((slug) => ({ url: siteUrl(sitemapPath(`/courses/${slug}`)), lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 })),
+    ...packageSlugs.map((slug) => ({ url: siteUrl(sitemapPath(`/packages/${slug}`)), lastModified: now, changeFrequency: "weekly" as const, priority: 0.6 })),
+    ...mockCategories.map((slug) => ({ url: siteUrl(sitemapPath(`/mock-tests/${slug}`)), lastModified: now, changeFrequency: "weekly" as const, priority: 0.6 })),
+    ...cmsPages.map((page) => ({ url: siteUrl(sitemapPath(`/pages/${page.slug}`)), lastModified: now, changeFrequency: "monthly" as const, priority: 0.5 })),
+    ...blogs.map((blog) => ({ url: siteUrl(sitemapPath(`/blog/${blog.slug}`)), lastModified: now, changeFrequency: "monthly" as const, priority: 0.5 })),
   ];
 
   return [...staticRoutes, ...dynamicRoutes];

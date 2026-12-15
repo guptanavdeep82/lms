@@ -28,6 +28,9 @@ export type ApiCourse = {
   pdf_url?: string | null;
   short_description: string | null;
   description?: string | null;
+  meta_title?: string | null;
+  meta_description?: string | null;
+  meta_keywords?: string | null;
   course_includes?: string[];
   level: string;
   price: number;
@@ -60,6 +63,9 @@ export type ApiCourseLesson = {
   title: string;
   slug: string;
   description: string | null;
+  meta_title?: string | null;
+  meta_description?: string | null;
+  meta_keywords?: string | null;
   video_url: string | null;
   has_video?: boolean;
   video_delivery?: "signed" | "external" | null;

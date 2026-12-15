@@ -40,12 +40,24 @@ const rajdhani = Rajdhani({
   weight: ["400", "500", "600", "700"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteOrigin()),
-  title: "Kaneesh Reena Logics LMS",
-  description:
-    "Public LMS website for competitive exam courses, mock tests, notes, live classes, forums, and student subscriptions.",
-};
+const defaultDescription =
+  "Public LMS website for competitive exam courses, mock tests, notes, live classes, forums, and student subscriptions.";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const home = await fetchHomePageData();
+  const settings = home?.settings;
+
+  return {
+    metadataBase: new URL(siteOrigin()),
+    title: settings?.meta_title || "Kaneesh Reena Logics LMS",
+    description: settings?.meta_description || defaultDescription,
+    keywords: settings?.meta_keywords || undefined,
+    icons: {
+      icon: "/kr-logics-logo.png",
+      apple: "/kr-logics-logo.png",
+    },
+  };
+}
 
 export default async function RootLayout({
   children,
