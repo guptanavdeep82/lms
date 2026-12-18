@@ -627,6 +627,25 @@ canvas {
   margin-bottom: 0;
 }
 
+.exam-rich-html ul,
+.exam-rich-html ol {
+  margin: 0 0 0.7em;
+  padding-left: 1.25rem;
+}
+
+.exam-rich-html ul {
+  list-style: disc;
+}
+
+.exam-rich-html ol {
+  list-style: decimal;
+}
+
+.exam-rich-html a {
+  color: #8a6500;
+  text-decoration: underline;
+}
+
 .exam-rich-html img,
 .exam-rich-html table {
   max-width: 100%;

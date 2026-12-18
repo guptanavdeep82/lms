@@ -1,5 +1,13 @@
 import { publicBackendBaseUrl } from "@/lib/mock-tests";
 
+export type PublicCourseCoupon = {
+  code: string;
+  title: string | null;
+  discount_type: "percentage" | "fixed" | string;
+  discount_value: number;
+  label: string;
+};
+
 export type CoursePricingPlan = {
   id: number;
   label: string;
@@ -59,6 +67,7 @@ export type ApiCourse = {
   has_live_classes?: boolean;
   live_sessions_count?: number;
   course_folder_id?: number | null;
+  public_coupons?: PublicCourseCoupon[];
 };
 
 export type ApiCourseLesson = {
@@ -435,6 +444,7 @@ export function mapApiCourseToCatalogItem(course: ApiCourse, lessons: ApiCourseL
     contentTypes: course.content_types ?? [],
     saleClosed: Boolean(course.is_sale_closed),
     pricingPlans: course.pricing_plans ?? [],
+    publicCoupons: course.public_coupons ?? [],
     includes: Array.from(new Set([...autoIncludes, ...(course.course_includes ?? [])])),
     outcomes: course.subjects.length > 0
       ? course.subjects.map((subject) => `${subject.name} preparation and practice`)

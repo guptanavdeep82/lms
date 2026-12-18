@@ -19,8 +19,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { PublicPageShell } from "@/components/PublicPageShell";
+import { RichHtml } from "@/components/student/RichHtml";
 import { CoursePurchaseActions } from "@/components/payments/CoursePurchaseActions";
-import { fetchCourseBySlug, mapApiCourseToCatalogItem, type CourseDetailResponse, type CourseStat } from "@/lib/courses";
+import { fetchCourseBySlug, mapApiCourseToCatalogItem, type CourseDetailResponse, type CourseStat, type PublicCourseCoupon } from "@/lib/courses";
 import { useLiveParam } from "@/lib/use-live-param";
 
 const statIcons: Record<CourseStat["key"], LucideIcon> = {
@@ -34,6 +35,14 @@ const statIcons: Record<CourseStat["key"], LucideIcon> = {
   rating: Star,
   validity: CalendarClock,
 };
+
+function couponPayPrice(price: number, coupon: PublicCourseCoupon) {
+  if (price <= 0) return 0;
+  if (coupon.discount_type === "percentage") {
+    return Math.max(0, Math.round(price - (price * coupon.discount_value) / 100));
+  }
+  return Math.max(0, Math.round(price - coupon.discount_value));
+}
 
 function CourseImage({ src, alt }: { src: string; alt: string }) {
   if (src.startsWith("http://") || src.startsWith("https://")) {
@@ -148,6 +157,24 @@ export default function CourseDetailView() {
                 )}
               </div>
 
+              {course.publicCoupons.length > 0 ? (
+                <div className="mt-4 grid gap-2">
+                  {course.publicCoupons.map((coupon) => (
+                    <div key={coupon.code} className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-[#2f6bff]/30 bg-[#eef3ff] px-3 py-3">
+                      <div>
+                        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#2f6bff]">Public coupon</p>
+                        <p className="mt-0.5 font-['Sora'] text-lg font-extrabold tracking-wide text-[#050808]">{coupon.code}</p>
+                        {coupon.title ? <p className="text-xs font-semibold text-slate-500">{coupon.title}</p> : null}
+                      </div>
+                      <div className="text-right">
+                        <span className="rounded-full bg-[#2f6bff] px-2.5 py-1 text-xs font-extrabold text-white">{coupon.label}</span>
+                        <p className="mt-1 text-xs font-bold text-slate-600">Pay Rs {couponPayPrice(course.price, coupon).toLocaleString("en-IN")}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+
               <CoursePurchaseActions
                 courseId={payload.course.id}
                 courseSlug={slug}
@@ -194,7 +221,7 @@ export default function CourseDetailView() {
         <div className="grid gap-6">
           {payload.course.first_paragraph ? (
             <article className="rounded-xl border border-[#ded9c8] bg-white p-6 shadow-sm">
-              <p className="whitespace-pre-wrap text-sm font-medium leading-7 text-slate-700">{payload.course.first_paragraph}</p>
+              <RichHtml html={payload.course.first_paragraph} className="text-sm font-medium leading-7 text-slate-700" />
             </article>
           ) : null}
 
@@ -227,7 +254,7 @@ export default function CourseDetailView() {
 
           {payload.course.last_paragraph ? (
             <article className="rounded-xl border border-[#ded9c8] bg-white p-6 shadow-sm">
-              <p className="whitespace-pre-wrap text-sm font-medium leading-7 text-slate-700">{payload.course.last_paragraph}</p>
+              <RichHtml html={payload.course.last_paragraph} className="text-sm font-medium leading-7 text-slate-700" />
             </article>
           ) : null}
         </div>
