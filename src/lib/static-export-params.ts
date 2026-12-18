@@ -32,13 +32,9 @@ export async function mockCategorySlugs() {
 }
 
 export async function mockTestSlugs() {
-  const data = await fetchJson<{ categories?: Array<{ tests?: Array<{ slug?: string }> }> }>("/api/mock-tests");
-  return withFallback(
-    (data?.categories ?? [])
-      .flatMap((category) => category.tests ?? [])
-      .map((item) => item.slug)
-      .filter((slug): slug is string => Boolean(slug)),
-  );
+  // The exam screens read the real slug in the browser. Prebuilding every
+  // test leaves a deep `.segments` folder that the next build cannot remove.
+  return [STATIC_FALLBACK_SLUG];
 }
 
 export async function cmsPageSlugs() {

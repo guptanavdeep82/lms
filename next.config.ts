@@ -2,8 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
-  // Keep HTML from being served stale for a year after a rebuild
-  // (default SWR is ~1 year and causes 404s on old /_next/static hashes).
+  // Production builds write here so `next build` never deletes a live `.next`
+  // folder out from under `next start` (that rmdir fails with ENOTEMPTY).
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+  // Keep HTML from being served stale for a year after a rebuild.
+  // Hashed /_next/static files keep Next's own immutable cache. A custom
+  // Cache-Control header on those files breaks the build.
   expireTime: 60,
   images: {
     unoptimized: true,
@@ -11,11 +15,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/_next/static/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
-      {
-        source: "/((?!_next/static/).*)",
+        source: "/((?!_next/).*)",
         headers: [
           { key: "Cache-Control", value: "private, no-cache, no-store, max-age=0, must-revalidate" },
         ],
