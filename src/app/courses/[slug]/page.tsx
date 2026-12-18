@@ -1,3 +1,4 @@
+import { SchemaMarkup } from "@/components/SchemaMarkup";
 import type { Metadata } from "next";
 import View from "./view";
 import { fetchCourseBySlug } from "@/lib/courses";
@@ -24,6 +25,18 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
-export default function Page() {
-  return <View />;
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const detail = await fetchCourseBySlug(slug);
+
+  return (
+    <>
+      <SchemaMarkup value={detail?.course.schema_markup} />
+      <View />
+    </>
+  );
 }

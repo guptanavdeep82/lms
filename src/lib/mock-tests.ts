@@ -81,6 +81,7 @@ export type MockCategory = {
   meta_title?: string | null;
   meta_description?: string | null;
   meta_keywords?: string | null;
+  schema_markup?: string | null;
   image_url: string | null;
   tests: MockTest[];
 };

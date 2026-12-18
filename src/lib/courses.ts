@@ -28,9 +28,12 @@ export type ApiCourse = {
   pdf_url?: string | null;
   short_description: string | null;
   description?: string | null;
+  first_paragraph?: string | null;
+  last_paragraph?: string | null;
   meta_title?: string | null;
   meta_description?: string | null;
   meta_keywords?: string | null;
+  schema_markup?: string | null;
   course_includes?: string[];
   level: string;
   price: number;

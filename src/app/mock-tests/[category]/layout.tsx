@@ -1,7 +1,20 @@
+import { SchemaMarkup } from "@/components/SchemaMarkup";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { mockTestsApiUrl, type MockTestsResponse } from "@/lib/mock-tests";
+import { mockTestsApiUrl, type MockCategory, type MockTestsResponse } from "@/lib/mock-tests";
 import { mockCategorySlugs } from "@/lib/static-export-params";
+
+async function loadCategory(category: string): Promise<MockCategory | undefined> {
+  try {
+    const response = await fetch(mockTestsApiUrl(), { next: { revalidate: 3600 } });
+    if (!response.ok) return undefined;
+    const payload = (await response.json()) as MockTestsResponse;
+    const slug = decodeURIComponent(category);
+    return payload.categories.find((item) => item.slug === slug);
+  } catch {
+    return undefined;
+  }
+}
 
 export async function generateMetadata({
   params,
@@ -9,18 +22,7 @@ export async function generateMetadata({
   params: Promise<{ category: string }>;
 }): Promise<Metadata> {
   const { category } = await params;
-  let match: MockTestsResponse["categories"][number] | undefined;
-
-  try {
-    const response = await fetch(mockTestsApiUrl(), { next: { revalidate: 3600 } });
-    if (response.ok) {
-      const payload = (await response.json()) as MockTestsResponse;
-      const slug = decodeURIComponent(category);
-      match = payload.categories.find((item) => item.slug === slug);
-    }
-  } catch {
-    match = undefined;
-  }
+  const match = await loadCategory(category);
 
   return {
     title: match?.meta_title || match?.name || "Mock Tests",
@@ -35,6 +37,20 @@ export async function generateStaticParams() {
 }
 
 
-export default function MockCategoryLayout({ children }: { children: ReactNode }) {
-  return children;
+export default async function MockCategoryLayout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params: Promise<{ category: string }>;
+}) {
+  const { category } = await params;
+  const match = await loadCategory(category);
+
+  return (
+    <>
+      <SchemaMarkup value={match?.schema_markup} />
+      {children}
+    </>
+  );
 }

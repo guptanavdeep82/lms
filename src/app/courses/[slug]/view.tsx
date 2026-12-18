@@ -192,6 +192,12 @@ export default function CourseDetailView() {
 
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_360px] lg:px-8">
         <div className="grid gap-6">
+          {payload.course.first_paragraph ? (
+            <article className="rounded-xl border border-[#ded9c8] bg-white p-6 shadow-sm">
+              <p className="whitespace-pre-wrap text-sm font-medium leading-7 text-slate-700">{payload.course.first_paragraph}</p>
+            </article>
+          ) : null}
+
           <article className="rounded-xl border border-[#ded9c8] bg-white p-6 shadow-sm">
             <h2 className="font-['Sora'] text-2xl font-extrabold text-[#050808]">What you will learn</h2>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -218,6 +224,12 @@ export default function CourseDetailView() {
               ))}
             </div>
           </article>
+
+          {payload.course.last_paragraph ? (
+            <article className="rounded-xl border border-[#ded9c8] bg-white p-6 shadow-sm">
+              <p className="whitespace-pre-wrap text-sm font-medium leading-7 text-slate-700">{payload.course.last_paragraph}</p>
+            </article>
+          ) : null}
         </div>
 
         <aside className="grid content-start gap-5">

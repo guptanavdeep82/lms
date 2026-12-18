@@ -15,6 +15,7 @@ export type PackageItem = {
   meta_title?: string | null;
   meta_description?: string | null;
   meta_keywords?: string | null;
+  schema_markup?: string | null;
   description?: string | null;
   image_url: string | null;
   includes: PackageIncludeItem[];

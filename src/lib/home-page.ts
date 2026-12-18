@@ -123,6 +123,7 @@ export type HomePageSettings = {
   meta_title: string | null;
   meta_description: string | null;
   meta_keywords: string | null;
+  schema_markup: string | null;
 };
 
 export type HomePageCategory = {
@@ -430,6 +431,7 @@ export const defaultHomePageSettings: HomePageSettings = {
   meta_title: null,
   meta_description: null,
   meta_keywords: null,
+  schema_markup: null,
 };
 
 export function normalizeHomePageSettings(settings?: Partial<HomePageSettings> | null): HomePageSettings {

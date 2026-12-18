@@ -1,5 +1,7 @@
+import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { siteOrigin } from "@/lib/site-url";
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Bebas_Neue, Montserrat, Poppins, Rajdhani, Sora } from "next/font/google";
 import { CaptureGuard } from "@/components/CaptureGuard";
 import { FcmProvider } from "@/components/notifications/FcmProvider";
@@ -75,6 +77,16 @@ export default async function RootLayout({
       className={`${poppins.variable} ${montserrat.variable} ${sora.variable} ${bebasNeue.variable} ${rajdhani.variable} h-full antialiased`}
     >
       <head>
+        <Script id="gtm-datalayer" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        <Script
+          id="gtm-script"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-WHH3DWNB"
+          strategy="beforeInteractive"
+        />
         <link
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -83,6 +95,7 @@ export default async function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground font-[family-name:var(--font-poppins)]">
+        <SchemaMarkup value={homeData?.settings.schema_markup} />
         <StaticRuntime>
           <FcmProvider>
             <CaptureGuard />
